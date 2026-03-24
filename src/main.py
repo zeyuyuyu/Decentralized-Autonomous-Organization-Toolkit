@@ -3,44 +3,42 @@ import json
 from typing import List, Dict
 
 class DAOGovernance:
-    def __init__(self, config_path: str):
-        with open(config_path, 'r') as f:
-            self.config = json.load(f)
-        
-        self.members: List[Dict[str, str]] = self.config['members']
-        self.proposals: List[Dict[str, str]] = self.config['proposals']
-        self.voting_power: Dict[str, int] = {member['address']: member['voting_power'] for member in self.members}
-        
-    def submit_proposal(self, proposal: Dict[str, str]) -> bool:
+    def __init__(self, config_file: str):
+        self.config = self._load_config(config_file)
+        self.members: List[str] = self.config['members']
+        self.proposals: List[Dict] = []
+        self.votes: Dict[str, Dict[str, bool]] = {}
+
+    def _load_config(self, config_file: str) -> Dict:
+        with open(config_file, 'r') as f:
+            return json.load(f)
+
+    def submit_proposal(self, proposal: Dict) -> None:
         self.proposals.append(proposal)
-        return True
-    
-    def vote_on_proposal(self, address: str, proposal_id: str, vote: str) -> bool:
-        for proposal in self.proposals:
-            if proposal['id'] == proposal_id:
-                if address in self.voting_power:
-                    if vote in ['yes', 'no', 'abstain']:
-                        proposal['votes'][vote] += self.voting_power[address]
-                        return True
-                    else:
-                        return False
-                else:
-                    return False
-        return False
-    
-    def tally_votes(self, proposal_id: str) -> Dict[str, int]:
-        for proposal in self.proposals:
-            if proposal['id'] == proposal_id:
-                return proposal['votes']
-        return {}
-    
-    def execute_proposal(self, proposal_id: str) -> bool:
-        for proposal in self.proposals:
-            if proposal['id'] == proposal_id:
-                if proposal['votes']['yes'] > proposal['votes']['no']:
-                    # Execute proposal logic here
-                    print(f'Executing proposal: {proposal["title"]}')
-                    return True
-                else:
-                    return False
-        return False
+        for member in self.members:
+            self.votes[member] = {proposal['id']: False}
+
+    def vote(self, member: str, proposal_id: str, support: bool) -> None:
+        if member not in self.members:
+            raise ValueError(f'Member {member} is not part of the DAO')
+        if proposal_id not in [p['id'] for p in self.proposals]:
+            raise ValueError(f'Proposal {proposal_id} does not exist')
+        self.votes[member][proposal_id] = support
+
+    def tally_votes(self, proposal_id: str) -> bool:
+        yes_votes = 0
+        no_votes = 0
+        for member, votes in self.votes.items():
+            if votes[proposal_id]:
+                yes_votes += 1
+            else:
+                no_votes += 1
+        return yes_votes > no_votes
+
+    def execute_proposal(self, proposal_id: str) -> None:
+        if self.tally_votes(proposal_id):
+            proposal = next(p for p in self.proposals if p['id'] == proposal_id)
+            print(f'Executing proposal: {proposal['title']}')
+            # Execute proposal logic here
+        else:
+            print(f'Proposal {proposal_id} did not pass')
