@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTunes - Your AI Music Time Machine</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body class="bg-gradient-to-r from-purple-900 via-purple-700 to-pink-600 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Memory Capsule Creator -->
+        <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-lg rounded-xl p-8 shadow-2xl mb-8">
+            <h1 class="text-4xl font-bold text-center mb-8 animate__animated animate__fadeIn">MoodTunes 🎵</h1>
+            <div class="memory-creator mb-8">
+                <textarea id="memoryText" class="w-full p-4 rounded-lg bg-white/20 backdrop-blur-sm text-white placeholder-white/70" placeholder="Share a special memory... What were you feeling?"></textarea>
+                <div class="mt-4 flex justify-between items-center">
+                    <input type="file" id="memoryPhoto" accept="image/*" class="hidden">
+                    <label for="memoryPhoto" class="cursor-pointer bg-pink-500 hover:bg-pink-600 px-4 py-2 rounded-lg transition-all">
+                        📸 Add Photo
+                    </label>
+                    <button onclick="createMemoryCapsule()" class="bg-purple-500 hover:bg-purple-600 px-6 py-2 rounded-lg transition-all">
+                        Create Memory Capsule 🎵
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Viral Features Section -->
+            <div class="memory-feed space-y-6">
+                <div class="memory-capsule bg-white/5 rounded-xl p-6 hover:transform hover:scale-102 transition-all cursor-pointer">
+                    <div class="flex items-start gap-4">
+                        <img src="https://source.unsplash.com/random/150x150" class="w-16 h-16 rounded-full object-cover" alt="User">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-semibold">Sarah's Summer '98 Memory</h3>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm">💖 2.4k</span>
+                                    <button class="share-btn bg-purple-500 hover:bg-purple-600 px-3 py-1 rounded-full text-sm">Share</button>
+                                </div>
+                            </div>
+                            <p class="text-white/90 mb-3">"Dancing in the rain at my first festival, feeling absolutely free! The music was electric ⚡"</p>
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm bg-white/20 px-3 py-1 rounded-full">🎵 Mr. Brightside</span>
+                                <span class="text-sm bg-white/20 px-3 py-1 rounded-full">😊 Euphoric</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trending Memories Section -->
+            <div class="mt-8">
+                <h2 class="text-2xl font-semibold mb-4">🔥 Trending Memory Capsules</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Trending capsules will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Musical Mood Stats -->
+        <div class="fixed bottom-4 right-4 bg-white/10 backdrop-blur-lg rounded-xl p-4 shadow-lg">
+            <div class="text-sm">
+                <p>🎭 Current Global Mood: Nostalgic</p>
+                <p>🎵 Most Shared Song: "Dreams - Fleetwood Mac"</p>
+                <p>👥 2,431 people feeling similar right now</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function createMemoryCapsule() {
+        // Animation and interaction logic here
+        const memoryText = document.getElementById('memoryText').value;
+        // AI analysis and music matching would happen here
+        
+        // Show success animation
+        const notification = document.createElement('div');
+        notification.className = 'fixed top-4 right-4 bg-green-500 p-4 rounded-lg animate__animated animate__fadeInDown';
+        notification.textContent = '✨ Memory Capsule Created! Share with friends?';
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+    
+    // Add realtime reactions and interactions
+    document.addEventListener('DOMContentLoaded', () => {
+        // Simulate live interactions
+        setInterval(() => {
+            const reactions = document.querySelectorAll('.memory-capsule .text-sm:first-of-type');
+            reactions.forEach(reaction => {
+                const count = parseInt(reaction.textContent.match(/\\d+/)[0]);
+                reaction.textContent = `💖 ${count + Math.floor(Math.random() * 3)}`;
+            });
+        }, 5000);
+    });
+    </script>
+</body>
+</html>
